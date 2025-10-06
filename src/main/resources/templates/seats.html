@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Select Seats - ' + ${show.movie.title}">Select Seats</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <style>
+        .seat {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: center;
+            line-height: 50px;
+            cursor: pointer;
+        }
+        .available { background-color: #28a745; color: white; }
+        .selected { background-color: #ffc107; color: white; }
+        .booked { background-color: #dc3545; color: white; cursor: not-allowed; }
+    </style>
+    <script>
+        function toggleSeat(checkbox, seatDivId) {
+            const div = document.getElementById(seatDivId);
+            if (checkbox.checked) {
+                div.classList.remove('available');
+                div.classList.add('selected');
+            } else {
+                div.classList.remove('selected');
+                div.classList.add('available');
+            }
+        }
+    </script>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" th:href="@{/}">Movie Booking App</a>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a class="nav-link" th:href="@{/user/profile}">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/booking/history}">My Bookings</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h3 th:text="'Select Seats for ' + ${show.movie.title}">Select Seats</h3>
+    <p>
+        Theater: <span th:text="${show.theater.name}">Theater Name</span><br>
+        Showtime: <span th:text="${#dates.format(show.showTime, 'dd-MM-yyyy HH:mm')}">Show Time</span>
+    </p>
+
+    <form th:action="@{/booking/create}" method="post">
+        <input type="hidden" name="showId" th:value="${show.id}" />
+
+        <div class="d-flex flex-wrap">
+            <div th:each="seat : ${seats}"
+                 th:id="'seat-' + ${seat.id}"
+                 th:class="'seat ' + (seat.available ? 'available' : 'booked')">
+                <label>
+                    <input type="checkbox" name="seatIds" th:value="${seat.id}"
+                           th:disabled="${!seat.available}"
+                           th:onclick="'toggleSeat(this, \'seat-' + ${seat.id} + '\')'" />
+                    <span th:text="${seat.seatNumber}">A1</span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Book Selected Seats</button>
+    </form>
+
+    <a th:href="@{/shows/list/{movieId}(movieId=${show.movie.id})}" class="btn btn-secondary mt-3">Back to Shows</a>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+    &copy; 2025 Movie Booking App. All Rights Reserved.
+</footer>
+</body>
+</html>

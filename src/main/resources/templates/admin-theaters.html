@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Manage Theaters</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/admin/dashboard}">Admin Panel</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3>Manage Theaters</h3>
+
+  <a th:href="@{/admin/theaters/add}" class="btn btn-primary mb-3">Add New Theater</a>
+
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Total Seats</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="theater : ${theaters}">
+      <td th:text="${theater.id}">1</td>
+      <td th:text="${theater.name}">Theater Name</td>
+      <td th:text="${theater.location}">City</td>
+      <td th:text="${theater.totalSeats}">100</td>
+      <td>
+        <a th:href="@{/admin/theaters/edit/{id}(id=${theater.id})}" class="btn btn-warning btn-sm">Edit</a>
+        <a th:href="@{/admin/theaters/delete/{id}(id=${theater.id})}"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('Are you sure you want to delete this theater?');">Delete</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <a th:href="@{/admin/dashboard}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App Admin Panel
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

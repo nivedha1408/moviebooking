@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Success - Movie Booking App</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/}">Movie Booking App</a>
+</nav>
+
+<div class="container mt-5 text-center">
+  <h2 class="text-success">Payment Successful!</h2>
+  <p>Your booking for <strong th:text="${booking.show.movie.title}">Movie Title</strong> has been confirmed.</p>
+  <p>Booking ID: <strong th:text="${booking.id}">123</strong></p>
+  <p>Status: <strong th:text="${booking.status}">BOOKED</strong></p>
+
+  <a th:href="@{/movies}" class="btn btn-primary mt-3">Book More Movies</a>
+
+</div>
+
+
+</body>
+</html>

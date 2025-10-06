@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${movie.title}">Movie Details</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/}">Movie Booking App</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/booking/history}">My Bookings</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- Movie Info Section -->
+  <div class="row">
+    <div class="col-md-4">
+      <img th:src="@{${movie.poster}}"  class="img-fluid" alt="Movie Poster">
+    </div>
+    <div class="col-md-8">
+      <h2 th:text="${movie.title}">Movie Title</h2>
+      <p><strong>Genre:</strong> <span th:text="${movie.genre}">Genre</span></p>
+      <p><strong>Duration:</strong> <span th:text="${movie.duration}">120</span> minutes</p>
+      <p><strong>Rating:</strong> <span th:text="${movie.rating}">4.5</span> / 10</p>
+
+      <a th:href="@{/}" class="btn btn-secondary mt-2">Back to Movies</a>
+    </div>
+  </div>
+
+  <!-- Showtimes Section -->
+  <div class="mt-5">
+    <h4>Available Shows</h4>
+
+    <table class="table table-bordered mt-3" th:if="${shows != null and #lists.size(shows) > 0}">
+      <thead>
+      <tr>
+        <th>Theater</th>
+        <th>Show Time</th>
+        <th>Price</th>
+        <th>Available Seats</th>
+        <th>Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="show : ${shows}">
+        <td th:text="${show.theater.name}">Theater Name</td>
+        <td th:text="${#temporals.format(show.showTime, 'dd-MM-yyyy HH:mm')}">Date Time</td>
+        <td th:text="${show.price}">200</td>
+        <td th:text="${show.availableSeats}">50</td>
+        <td>
+          <a th:href="@{/seats/select/{showId}(showId=${show.id})}" class="btn btn-primary btn-sm">
+            Book Seats
+          </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <p th:if="${shows == null or #lists.size(shows) == 0}" class="text-muted">
+      No shows available for this movie right now.
+    </p>
+  </div>
+
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App. All Rights Reserved.
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

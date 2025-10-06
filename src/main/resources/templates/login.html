@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Movie Booking App</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h3 class="text-center mb-4">User Login</h3>
+
+          <!-- Error Message -->
+          <div th:if="${param.error}" class="alert alert-danger">
+            Invalid username or password.
+          </div>
+
+          <!-- Logout Message -->
+          <div th:if="${param.logout}" class="alert alert-success">
+            You have been logged out successfully.
+          </div>
+
+          <form th:action="@{/login}" method="post">
+
+            <div class="mb-3">
+              <label for="username" class="form-label">Email or Username</label>
+              <input type="text" id="username" name="username" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+
+            <div class="text-center mt-3">
+              <a th:href="@{/register}">Don't have an account? Register</a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

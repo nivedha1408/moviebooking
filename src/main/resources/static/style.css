@@ -1,0 +1,180 @@
+/* Common site variables */
+:root{
+  --primary: #0d6efd;        /* bootstrap primary */
+  --accent: #ffc107;         /* warm accent for badges/buttons */
+  --bg: #f8f9fa;             /* page background */
+  --card-bg: #ffffff;
+  --muted: #6c757d;
+  --danger: #dc3545;
+  --radius: 12px;
+  --max-width: 1100px;
+  --shadow-soft: 0 6px 18px rgba(16,24,40,0.06);
+  --shadow-sm: 0 2px 8px rgba(16,24,40,0.04);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Global layout */
+html,body{
+  height:100%;
+  background: var(--bg);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Center container */
+.container {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Navbar tweaks */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.navbar .nav-link {
+  color: rgba(255,255,255,0.92);
+  margin-left: 0.4rem;
+}
+.navbar .nav-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Movie info card */
+.movie-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.movie-card img {
+  border-radius: 8px;
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Headings */
+h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+h4 {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+/* Labels & small text */
+.lead {
+  color: var(--muted);
+}
+.badge-accent {
+  background: var(--accent);
+  color: rgba(0,0,0,0.8);
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+}
+
+/* Show table styling */
+.table thead th {
+  background: rgba(0,0,0,0.04);
+  border-bottom: 0;
+  font-weight: 600;
+}
+.table tbody tr {
+  background: #fff;
+  vertical-align: middle;
+}
+.table tbody tr + tr {
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* Action button */
+.btn-primary {
+  background: linear-gradient(180deg,var(--primary),#0645d8);
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: var(--shadow-sm);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(13,110,253,0.14);
+}
+
+/* Secondary small utility buttons */
+.btn-secondary {
+  background: transparent;
+  color: #333;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 8px;
+}
+
+/* Card for each show row when shown as cards */
+.show-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 0.8rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Empty / placeholder text */
+.text-muted {
+  color: var(--muted) !important;
+}
+
+/* Footer */
+.footer {
+  background: #222;
+  color: rgba(255,255,255,0.8);
+  font-size: .95rem;
+}
+.footer a { color: var(--accent); }
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .movie-card { flex-direction: column; align-items: center; text-align: center; }
+  .movie-card img { width: 65%; margin-bottom: 0.75rem; }
+  .navbar .nav-item { margin-left: 0.4rem; }
+  .table-responsive { font-size: 0.95rem; }
+}
+
+/* Small utilities */
+.mt-2 { margin-top: .5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.mb-2 { margin-bottom: .5rem; }
+.text-center { text-align: center; }
+
+/* Accessibility: focus outlines on keyboard focus */
+a:focus, button:focus {
+  outline: 3px solid rgba(13,110,253,0.15);
+  outline-offset: 2px;
+}
+
+/* Error states */
+.alert-custom {
+  background: #fff5f5;
+  border: 1px solid rgba(220,53,69,0.12);
+  color: var(--danger);
+  padding: .6rem .9rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}

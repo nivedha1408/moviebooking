@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmation - Movie Booking App</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/}">Movie Booking App</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/user/profile}">Profile</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/booking/history}">My Bookings</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3>Booking Summary</h3>
+
+  <table class="table table-bordered mt-3">
+    <tr>
+      <th>Movie</th>
+      <td th:text="${booking.show != null ? booking.show.movie.title : 'N/A'}">Movie Title</td>
+    </tr>
+    <tr>
+      <th>Theater</th>
+      <td th:text="${booking.show.theater.name}">Theater Name</td>
+    </tr>
+    <tr>
+      <th>Showtime</th>
+      <td th:text="${#temporals.format(booking.show.showTime, 'dd-MM-yyyy HH:mm')}">Show Time</td>
+    </tr>
+    <tr>
+      <th>Seats</th>
+      <td>
+        <span th:each="seat : ${booking.seats}" th:text="${seat.seatNumber} + ' '">A1 A2</span>
+      </td>
+    </tr>
+    <tr>
+      <th>Total Price</th>
+      <td th:text="${booking.totalPrice}">500</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td th:text="${booking.status}">PAYMENT_PENDING</td>
+    </tr>
+  </table>
+
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <!-- Back to Seats -->
+    <a th:href="@{/seats/select/{showId}(showId=${booking.show.id})}" class="btn btn-secondary">
+      Back to Seats
+    </a>
+
+    <!-- Proceed to Payment -->
+    <form th:action="@{/payment/start}" method="get" class="mb-0">
+      <input type="hidden" name="bookingId" th:value="${booking.id}" />
+      <button type="submit" class="btn btn-success">Proceed to Payment</button>
+    </form>
+
+    <!-- Book More Movies -->
+    <a th:href="@{/movies}" class="btn btn-primary">Book More Movies</a>
+  </div>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App. All Rights Reserved.
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

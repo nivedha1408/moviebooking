@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>My Bookings</title>
+  <link rel="stylesheet" th:href="@{/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">My Booking History</h2>
+
+  <div th:if="${bookings.isEmpty()}" class="alert alert-info text-center">
+    You have no bookings yet.
+  </div>
+
+  <div th:if="${!bookings.isEmpty()}">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+      <tr>
+        <th>Booking ID</th>
+        <th>Movie</th>
+        <th>Theater</th>
+        <th>Show Time</th>
+        <th>Seats</th>
+        <th>Total Price</th>
+        <th>Status</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="booking : ${bookings}">
+        <td th:text="${booking.id}">1</td>
+        <td th:text="${booking.show.movie.title}">Movie Title</td>
+        <td th:text="${booking.show.theater.name}">Theater Name</td>
+        <td th:text="${#dates.format(booking.show.showTime, 'dd-MM-yyyy HH:mm')}">Show Time</td>
+        <td>
+          <span th:each="seat : ${booking.seats}" th:text="${seat.seatNumber} + ' '"></span>
+        </td>
+        <td th:text="${booking.totalPrice}">Price</td>
+        <td th:text="${booking.status}">Status</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-center mt-3">
+    <a th:href="@{/movies}" class="btn btn-primary">Book More Movies</a>
+  </div>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-5">
+  &copy; 2025 Movie Booking App. All Rights Reserved.
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

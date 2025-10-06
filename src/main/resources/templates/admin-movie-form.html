@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${movie.id} != null ? 'Edit Movie' : 'Add Movie'">Add/Edit Movie</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/admin/dashboard}">Admin Panel</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3 th:text="${movie.id} != null ? 'Edit Movie' : 'Add New Movie'">Add/Edit Movie</h3>
+
+  <form th:action="@{/admin/movies/save}" th:object="${movie}" method="post" enctype="multipart/form-data">
+    <!-- Hidden field for ID (for edit) -->
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Movie Title</label>
+      <input type="text" class="form-control" id="title" placeholder="Enter movie title" th:field="*{title}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="genre" class="form-label">Genre</label>
+      <input type="text" class="form-control" id="genre" placeholder="Enter genre" th:field="*{genre}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="duration" class="form-label">Duration (minutes)</label>
+      <input type="number" class="form-control" id="duration" placeholder="Enter duration" th:field="*{duration}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="rating" class="form-label">Rating</label>
+      <input type="number" step="0.1" min="0" max="10" class="form-control" id="rating" placeholder="Enter rating" th:field="*{rating}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="posterUrl" class="form-label">Poster URL</label>
+      <input type="text" class="form-control" id="posterUrl" placeholder="Enter poster URL" th:field="*{poster}" required>
+    </div>
+
+    <button type="submit" class="btn btn-success" th:text="${movie.id} != null ? 'Update Movie' : 'Add Movie'">Add/Update Movie</button>
+    <a th:href="@{/admin/movies}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App Admin Panel
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

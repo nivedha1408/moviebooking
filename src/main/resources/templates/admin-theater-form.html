@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${theater.id} != null ? 'Edit Theater' : 'Add Theater'">Add/Edit Theater</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/admin/dashboard}">Admin Panel</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3 th:text="${theater.id} != null ? 'Edit Theater' : 'Add New Theater'">Add/Edit Theater</h3>
+
+  <form th:action="@{/admin/theaters/save}" th:object="${theater}" method="post">
+    <!-- Hidden field for ID (for edit) -->
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Theater Name</label>
+      <input type="text" class="form-control" id="name" placeholder="Enter theater name" th:field="*{name}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <input type="text" class="form-control" id="location" placeholder="Enter location" th:field="*{location}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="totalSeats" class="form-label">Total Seats</label>
+      <input type="number" class="form-control" id="totalSeats" placeholder="Enter total seats" th:field="*{totalSeats}" required>
+    </div>
+
+    <button type="submit" class="btn btn-success" th:text="${theater.id} != null ? 'Update Theater' : 'Add Theater'">Add/Update Theater</button>
+    <a th:href="@{/admin/theaters}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App Admin Panel
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

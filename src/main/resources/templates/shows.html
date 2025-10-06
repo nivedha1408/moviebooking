@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="'Shows - ' + ${movie.title}">Shows</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/}">Movie Booking App</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/login}">Login</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/register}">Register</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/user/profile}">Profile</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/booking/history}">My Bookings</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container mt-4">
+  <h2 th:text="'Available Shows for ' + ${movie.title}">Available Shows</h2>
+
+  <table class="table table-striped mt-3">
+    <thead>
+    <tr>
+      <th>Theater</th>
+      <th>Show Time</th>
+      <th>Price</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="show : ${shows}">
+      <td th:text="${show.theater.name}">Theater Name</td>
+      <td th:text="${#temporals.format(show.showTime, 'dd-MM-yyyy HH:mm')}">Show Time</td>
+      <td th:text="${show.price}">Price</td>
+      <td>
+        <a th:href="@{/seats/select/{showId}(showId=${show.id})}" class="btn btn-success btn-sm">
+          Select Seats
+        </a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <a th:href="@{/movies}" class="btn btn-secondary mt-3">Back to Movies</a>
+</div>
+
+<!-- Footer -->
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App. All Rights Reserved.
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

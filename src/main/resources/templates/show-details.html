@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Show Details</title>
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/}">Movie Booking App</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/booking/history}">My Bookings</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/logout}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3>Show Details</h3>
+
+  <div class="row mt-3">
+    <!-- Movie Poster -->
+    <div class="col-md-4">
+      <img th:src="{@${show.movie.poster}}" class="img-fluid rounded" alt="Movie Poster">
+    </div>
+
+    <!-- Show Info -->
+    <div class="col-md-8">
+      <h3 th:text="${show.movie.title}">Movie Title</h3>
+      <p><strong>Genre:</strong> <span th:text="${show.movie.genre}">Action</span></p>
+      <p><strong>Duration:</strong> <span th:text="${show.movie.duration}">120</span> min</p>
+      <p><strong>Rating:</strong> <span th:text="${show.movie.rating}">4.5</span> / 10</p>
+
+      <hr>
+
+      <p><strong>Theater:</strong> <span th:text="${show.theater.name}">Theater Name</span></p>
+      <p><strong>Location:</strong> <span th:text="${show.theater.location}">City Name</span></p>
+      <p><strong>Showtime:</strong> <span th:text="${#temporals..format(show.showTime, 'dd-MM-yyyy HH:mm')}">10-02-2025 7:30 PM</span></p>
+      <p><strong>Available Seats:</strong> <span th:text="${show.availableSeats}">50</span></p>
+      <p><strong>Ticket Price:</strong> ₹<span th:text="${show.price}">300</span></p>
+
+      <a th:href="@{/seats/select/{showId}(showId=${show.id})}" class="btn btn-primary mt-2">Book Seats</a>
+      <a th:href="@{/movies}" class="btn btn-secondary mt-2">Back to Movies</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer bg-dark text-white text-center py-3 mt-4">
+  &copy; 2025 Movie Booking App. All Rights Reserved.
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
